@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cmath>
 using namespace std;
-/*
+
 //problem 1
 void problem1(int n) {
 cout << n << endl;
@@ -95,16 +95,17 @@ int main() {
     cin >> number;
     cout << sumOfDigits(number) << endl;
 }
-*/
+
 //problem 9
 int Problem9(int a, int b) {
     if (a==0 || b==0) return 0;
-    if ((a > 0 && b > 0) || (a < 0 && b < 0)) return Problem9(abs(a), abs(b));
-    return -Problem9(abs(a), abs(b));
+    if (b>0) return a + Problem9(a, b-1);
+    return -a + Problem9(a, b+1);
 }
 int main() {
-    int num1, num2;
-    cin >> num1 >> num2;
-    cout << Problem9(num1, num2) << endl;
+    int n1, n2;
+    cin>>n1>>n2;
+    cout<<Problem9(n1, n2);
     return 0;
 }
+
